@@ -20,6 +20,12 @@ ei vielä ole tagia, mainin build tekee julkaisun (zip, jossa kaikki `.vst3`-kan
 | **Voimala** | syntikka | Muuntajan hurina, valokaari, releet ja Geiger soittimena |
 | **KolmeKappaletta** | syntikka | Kolme toisiaan kiertävää oskillaattoria: etäisyydet = FM (radat näkyvät) |
 | **Morse** | syntikka | Kirjoitettu teksti soi morsena nuotin korkeudella (tekstikenttä) |
+| **Sauna** | syntikka | Löyly-riser säveleen, narisevat lauteet, vihtavirveli ja naksuva kiuas |
+| **Lumi** | syntikka | Askeleet lumella: pakkanen = narinan korkeus, pidetty kosketin kävelee |
+| **Ruoste** | syntikka | Syntikka, joka vanhenee soittaessa (kuluma tallentuu projektiin, Huolto-nappi) |
+| **Sanelukone** | syntikka | Äänittää tulosta muutaman sekunnin ja soittaa sen koskettimilta kuluneelta nauhalta |
+| **Puhuja** | syntikka | Suomenkielinen 80-luvun puhesyntetisaattori, joka laulaa tekstin (kokeellinen) |
+| **Numeroasema** | syntikka | Vakoiluasema: numeroryhmiä suomeksi, tunnusmelodia, radiokeli ja häirintä |
 
 ## Efektien yhteinen runko (Liike, Outo)
 
@@ -120,6 +126,15 @@ formantit (Vokaali, Wow).
 - **Voimala**: hurina ja valokaari soitetussa sävelessä (G1 ≈ 50 Hz verkko), releet tahtiin, Geiger tihenee soittaessa.
 - **Kolme kappaletta**: kolme oskillaattoria painovoimasimulaatiossa. Kaaos 0 = vakaa kahdeksikkorata, 1 = sinkoilu.
 - **Morse**: tekstikenttä (myös Ä, Ö, Å), nopeus wpm:nä tai tahdista. Jokainen kosketin lähettää viestin omalla sävelellään.
+
+### Sauna, Lumi, Ruoste, Sanelukone, Puhuja, Numeroasema
+
+- **Sauna**: nuotti heittää löylyä (kohina nousee soitettuun säveleen ja sihisee kivillä), lauteet narisevat sävelessä, vihta on lehtevä virveli ja kiuas naksuu. Lämpötila muuttaa kaiken sävyä.
+- **Lumi**: askel on satojen kidemurtumien parvi (kantapää, rulla, varvas). Pakkanen kirkastaa ja nostaa narinaa, joka soi soitetussa sävelessä. Kävely vapaasti tai isännän tahtiin.
+- **Ruoste**: tavallinen kahden oskillaattorin syntikka, joka kuluu jokaisesta nuotista: vire ajelehtii, suodin takertelee, kontaktit rätisevät ja pätkivät. Kuluma tallentuu projektiin ja näkyy palkkina. **Huolto** palauttaa uudeksi.
+- **Sanelukone**: syntikka, jolla on audiotulo (Cubasessa sivuketju). **Nauhoita** tai valmiustila tallentaa 0,2–8 s, ja koskettimet soittavat sitä varispeedinä (C4 = alkuperäinen) kuluneelta nauhalta. Nauhaa ei tallenneta projektiin.
+- **Puhuja**: kirjoita teksti suomeksi, ja jokainen kosketin laulaa sen omalla sävelellään. Numerot luetaan suomeksi. Pieni formanttisyntetisaattori, joten selkeys vaihtelee (kokeellinen).
+- **Numeroasema**: jokainen kosketin lukee seuraavan viiden numeron ryhmän, ensin soi tunnusmelodia. Keli ja häirintä säädettävissä.
 
 ## Rakentaminen
 

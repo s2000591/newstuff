@@ -54,6 +54,7 @@ static void play (Engine& eng, const std::vector<Ev>& ev, double secs, std::vect
             ++k;
         }
         if (bendTest) eng.pitchBend (std::sin (pos / FS * 3.0));
+        { std::vector<float> il (n), ir (n); for (int i = 0; i < n; ++i) { const double t = (pos + i) / FS; il[(size_t) i] = ir[(size_t) i] = t < 0.5 ? (float) (0.4 * std::sin (2 * 3.14159265 * 261.6 * t)) : 0.0f; } eng.input (il.data(), ir.data(), n); }
         h.ppq = pos / FS * 2.0;
         eng.render (L.data() + pos, R.data() + pos, n, h);
     }
