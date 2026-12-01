@@ -7,7 +7,7 @@ using namespace juce;
 namespace
 {
 const Colour bg (0xff15161a), panel (0xff212329), edge (0xff383b42), ink (0xffece6d6), dim (0xff8c877c);
-constexpr int kW = 1000, kHeader = 54, kDesc = 46, kCellW = 96, kRowH = 104, kVisH = 160, kGap = 8;
+constexpr int kW = 1000, kHeader = 54, kDesc = 46, kCellW = 96, kRowH = 104, kVisH = 160, kGap = 8, kTextH = 40;
 }
 
 std::unique_ptr<SynthEditor::Ctrl> SynthEditor::makeCtrl (const PSpec& spec)
@@ -87,6 +87,22 @@ SynthEditor::SynthEditor (SynthProcessor& p) : AudioProcessorEditor (&p), proc (
     desc.setJustificationType (Justification::topLeft);
     addAndMakeVisible (desc);
 
+    if (def.text)
+    {
+        textLabel.setText ("Teksti", dontSendNotification);
+        textLabel.setColour (Label::textColourId, look.accent);
+        textLabel.setFont (FontOptions (14.0f, Font::bold));
+        addAndMakeVisible (textLabel);
+        textBox.setFont (FontOptions (17.0f));
+        textBox.setColour (TextEditor::backgroundColourId, panel);
+        textBox.setColour (TextEditor::outlineColourId, edge);
+        textBox.setColour (TextEditor::focusedOutlineColourId, look.accent);
+        textBox.setColour (TextEditor::textColourId, ink);
+        textBox.setTooltip (String::fromUTF8 (def.textTip.c_str()));
+        textBox.setText (proc.getText(), dontSendNotification);
+        textBox.onTextChange = [this] { proc.setText (textBox.getText()); };
+        addAndMakeVisible (textBox);
+    }
     for (auto& s : def.sections)
     {
         Group g;
@@ -98,7 +114,7 @@ SynthEditor::SynthEditor (SynthProcessor& p) : AudioProcessorEditor (&p), proc (
     }
     int h = 0;
     layoutGroups (kW - 24, false, h);
-    setSize (kW, kHeader + kDesc + h + (def.visual ? kVisH + kGap : 0) + 12);
+    setSize (kW, kHeader + kDesc + (def.text ? kTextH : 0) + h + (def.visual ? kVisH + kGap : 0) + 12);
     startTimerHz (def.visual ? 25 : 5);
 }
 
@@ -116,6 +132,7 @@ void SynthEditor::timerCallback()
     {
         lastPreset = proc.getCurrentProgram();
         presetBox.setSelectedId (lastPreset + 1, dontSendNotification);
+        if (proc.getInfo().def.text && ! textBox.hasKeyboardFocus (true)) textBox.setText (proc.getText(), dontSendNotification);
     }
     if (! visArea.isEmpty()) repaint (visArea);
 }
@@ -134,7 +151,7 @@ void SynthEditor::layoutGroups (int width, bool apply, int& totalH)
         if (x > 0 && x + w > width) { x = 0; y += rowH + kGap; rowH = 0; }
         if (apply)
         {
-            g.area = { 12 + x, kHeader + kDesc + y, w, h };
+            g.area = { 12 + x, kHeader + kDesc + (proc.getInfo().def.text ? kTextH : 0) + y, w, h };
             g.box->setBounds (g.area);
             auto in = g.area.reduced (10).withTrimmedTop (16);
             int col = 0; Rectangle<int> row;
@@ -224,8 +241,15 @@ void SynthEditor::resized()
     head.removeFromLeft (8);
     resetBtn.setBounds (head.removeFromLeft (90).reduced (0, 2));
     desc.setBounds (r.removeFromTop (kDesc).reduced (2, 4));
+    const bool hasText = proc.getInfo().def.text;
+    if (hasText)
+    {
+        auto tr = r.removeFromTop (kTextH).reduced (2, 4);
+        textLabel.setBounds (tr.removeFromLeft (60));
+        textBox.setBounds (tr);
+    }
     int h = 0;
     layoutGroups (kW - 24, true, h);
-    visArea = proc.getInfo().def.visual ? Rectangle<int> (12, kHeader + kDesc + h + kGap, getWidth() - 24, kVisH) : Rectangle<int>();
+    visArea = proc.getInfo().def.visual ? Rectangle<int> (12, kHeader + kDesc + (hasText ? kTextH : 0) + h + kGap, getWidth() - 24, kVisH) : Rectangle<int>();
 }
 } // namespace synp

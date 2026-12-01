@@ -36,6 +36,8 @@ private:
     SynthProcessor& proc;
     fxp::FxLook look;
     juce::Label title, desc;
+    juce::TextEditor textBox;
+    juce::Label textLabel;
     juce::ComboBox presetBox;
     juce::TextButton prevBtn { juce::String::fromUTF8 ("◀") }, nextBtn { juce::String::fromUTF8 ("▶") }, resetBtn { "Oletukset" };
     std::vector<Group> groups;

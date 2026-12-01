@@ -14,7 +14,7 @@ using fxp::PSpec; using fxp::PType; using fxp::PStyle;
 using fxp::pf; using fxp::pi; using fxp::pc; using fxp::pt; using fxp::pa; using fxp::styled;
 
 struct Section { std::string name; std::vector<PSpec> params; };
-struct Preset { std::string name; std::vector<std::pair<std::string, float>> v; };
+struct Preset { std::string name; std::vector<std::pair<std::string, float>> v; std::string text; };
 
 // parametrit nimellä (apply-kutsuissa, ei äänisäikeen sisäsilmukassa)
 struct Params
@@ -55,6 +55,8 @@ public:
     virtual std::vector<std::pair<std::string, float>> saveState() const { return {}; }
     virtual void loadState (const std::vector<std::pair<std::string, float>>&) {}
     virtual bool visual (std::vector<float>&) const { return false; }
+    // tekstikenttä (Morse, Puhuja): kutsutaan blokin alussa, kun teksti on muuttunut
+    virtual void setText (const std::string&) {}
     // audiotulo (Sanelukone): kutsutaan ennen renderiä samalla blokilla
     virtual void input (const float*, const float*, int) {}
 };
@@ -66,6 +68,8 @@ struct SynthDef
     std::vector<Preset> presets;
     int visual = 0;
     bool audioInput = false;
+    bool text = false;              // käyttöliittymässä tekstikenttä
+    std::string textDefault, textTip;
     std::function<std::unique_ptr<Engine>()> make;
 
     std::vector<const PSpec*> flat() const

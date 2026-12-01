@@ -43,6 +43,8 @@ public:
     const SynthInfo& getInfo() const { return info; }
     void resetToDefaults();
     bool engineVisual (std::vector<float>& out) const { return engine && engine->visual (out); }
+    void setText (const juce::String& t) { { const juce::SpinLock::ScopedLockType sl (textLock); text = t; } textDirty = true; }
+    juce::String getText() const { const juce::SpinLock::ScopedLockType sl (textLock); return text; }
 
     SynthInfo info;
     juce::AudioProcessorValueTreeState apvts;
@@ -58,6 +60,10 @@ private:
     std::unordered_map<std::string, int> idx;
     int currentPreset = 0;
     bool prepared = false;
+    juce::String text;
+    mutable juce::SpinLock textLock;
+    std::atomic<bool> textDirty { true };
+    std::string textBuf;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SynthProcessor)
 };

@@ -59,6 +59,8 @@ SynthProcessor::SynthProcessor (SynthInfo i)
     idx = info.def.index();
     for (auto* p : info.def.flat()) prm.push_back (apvts.getRawParameterValue (String::fromUTF8 (p->id.c_str())));
     vals.assign (prm.size(), 0.0f);
+    text = String::fromUTF8 (info.def.textDefault.c_str());
+    textBuf.reserve (1024);
     // uusi instanssi alkaa ensimmäisestä presetistä (tallennettu tila korvaa tämän)
     if (! info.def.presets.empty()) setCurrentProgram (0);
 }
@@ -90,6 +92,12 @@ void SynthProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi)
     if (! prepared || buffer.getNumChannels() < 2) { buffer.clear(); return; }
 
     for (size_t k = 0; k < prm.size(); ++k) vals[k] = prm[k]->load();
+    if (info.def.text && textDirty.exchange (false))
+    {
+        const SpinLock::ScopedTryLockType sl (textLock);
+        if (sl.isLocked()) { textBuf.assign (text.toRawUTF8()); engine->setText (textBuf); }
+        else textDirty = true;
+    }
     if (vals != applied)
     {
         Params p; p.v = &vals; p.m = &idx;
@@ -142,6 +150,7 @@ void SynthProcessor::setCurrentProgram (int index)
 {
     if (! isPositiveAndBelow (index, (int) info.def.presets.size())) return;
     currentPreset = index;
+    if (! info.def.presets[(size_t) index].text.empty()) setText (String::fromUTF8 (info.def.presets[(size_t) index].text.c_str()));
     const auto v = info.def.presetValues (index);
     const auto flat = info.def.flat();
     for (size_t k = 0; k < flat.size(); ++k)
@@ -170,6 +179,7 @@ void SynthProcessor::getStateInformation (MemoryBlock& destData)
     std::unique_ptr<XmlElement> xml (state.createXml());
     xml->setAttribute ("version", JucePlugin_VersionString);
     xml->setAttribute ("preset", currentPreset);
+    if (info.def.text) xml->setAttribute ("text", getText());
     auto* es = xml->createNewChildElement ("ENGINE");
     for (auto& kv : engine->saveState()) es->setAttribute (Identifier (String::fromUTF8 (kv.first.c_str())), kv.second);
     copyXmlToBinary (*xml, destData);
@@ -180,6 +190,8 @@ void SynthProcessor::setStateInformation (const void* data, int sizeInBytes)
     std::unique_ptr<XmlElement> xml (getXmlFromBinary (data, sizeInBytes));
     if (! xml || ! xml->hasTagName (apvts.state.getType())) return;
     currentPreset = xml->getIntAttribute ("preset", 0);
+    if (info.def.text && xml->hasAttribute ("text")) setText (xml->getStringAttribute ("text"));
+    xml->removeAttribute ("text");
     if (auto* es = xml->getChildByName ("ENGINE"))
     {
         std::vector<std::pair<std::string, float>> st;

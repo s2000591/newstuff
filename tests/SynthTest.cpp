@@ -77,6 +77,7 @@ int main (int argc, char** argv)
             auto eng = def.make();
             eng->prepare (FS);
             Params p; p.v = &v; p.m = &idx; eng->apply (p);
+            if (def.text) eng->setText (pi >= 0 && ! def.presets[(size_t) pi].text.empty() ? def.presets[(size_t) pi].text : def.textDefault);
             const bool bass = pi >= 0 && def.presets[(size_t) pi].name.find ("asso") != std::string::npos;
             std::vector<float> L, R;
             play (*eng, demoEvents (bass), 9.0, L, R, false);

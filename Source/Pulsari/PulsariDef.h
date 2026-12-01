@@ -22,6 +22,7 @@ public:
         q.mask = m; q.maskLen = p.i ("mlen"); q.chance = p ("chance");
         q.cutoff = p ("cut"); q.reso = p ("res"); q.drive = p ("drive");
         q.a = p ("att"); q.d = p ("dec"); q.s = p ("sus"); q.r = p ("rel");
+        q.pultsari = p.b ("pultsari"); q.promille = p ("promille");
         q.mono = p.b ("mono"); q.glide = p ("glide"); q.bendRange = p ("bend"); q.volDb = p ("vol");
         k.set (q);
     }
@@ -38,7 +39,7 @@ inline SynthDef pulsariDef()
     SynthDef d;
     d.name = "Pulsari";
     d.desc = "Pulsarisynteesi (Curtis Roads): pulssijono, jonka tahti liukuu rytmistä säveleen. Pudotus vie potkurummusta bassoon, "
-             "maski pudottaa pulsseja pois kuviona tai sattumalta.";
+             "maski pudottaa pulsseja pois kuviona tai sattumalta. Pultsari-nappi: pulsari, joka on ollut liian pitkään baarissa.";
     Section mask { "Maski", {} };
     for (int i = 0; i < 8; ++i)
     {
@@ -57,6 +58,10 @@ inline SynthDef pulsariDef()
             pc ("wave", "Pulsaretti", "Sini|Saha|Kantti|Kohina|Sini³", 0, "Pulsaretin aaltomuoto"),
             pc ("win", "Ikkuna", "Suora|Gauss|Lasku|Nousu", 1, "Pulsaretin verho"),
             pf ("duty", "Osuus", 0.02f, 1, 0.5f, "%", "Pulsaretin pituus jaksosta (loput hiljaa)"),
+        } },
+        { "Pultsari", {
+            pt ("pultsari", "Pultsari", false, "Pulsari, joka on ollut liian pitkään baarissa: hoipertelee, sammaltaa, kompastuu ja hikkailee"),
+            pf ("promille", "Promillet", 0, 1, 0.5f, "%", "Kuinka pahasti: vähän = elävä ja huojuva, paljon = mikään ei ole enää tahdissa"),
         } },
         { "Pudotus", {
             pf ("drop", "Pudotus", 0, 6, 0, "okt", "Alun tahti ja formantti oktaaveina ylempää (potku)"),
@@ -83,6 +88,10 @@ inline SynthDef pulsariDef()
         { "Maskattu goa", PV { { "pmode", 1 }, { "sync", 2 }, { "formant", 3 }, { "win", 2 }, { "duty", 0.5f }, { "m2", 0 }, { "m5", 0 }, { "m7", 0 },
                                 { "cut", 2500 }, { "res", 0.5f }, { "drive", 0.4f } } },
         { "Kohinapulsari", PV { { "wave", 3 }, { "formant", 8 }, { "win", 2 }, { "duty", 0.25f }, { "pmode", 1 }, { "rate", 12 }, { "chance", 0.5f } } },
+        { "Pultsari", PV { { "pultsari", 1 }, { "promille", 0.55f }, { "formant", 2.5f }, { "win", 2 }, { "duty", 0.7f }, { "cut", 3000 },
+                           { "drive", 0.35f }, { "mono", 1 }, { "glide", 0.08f } } },
+        { "Kotimatka", PV { { "pultsari", 1 }, { "promille", 0.8f }, { "pmode", 1 }, { "sync", 2 }, { "formant", 3 }, { "win", 2 }, { "duty", 0.5f },
+                             { "cut", 2500 }, { "res", 0.4f } } },
         { "Pudottava lead", PV { { "formant", 4 }, { "drop", 1.0f }, { "droptime", 0.15f }, { "win", 1 }, { "duty", 0.6f }, { "glide", 0.06f }, { "mono", 1 } } },
     };
     d.make = [] { return std::make_unique<PulsariEngine>(); };

@@ -14,6 +14,12 @@ ei vielä ole tagia, mainin build tekee julkaisun (zip, jossa kaikki `.vst3`-kan
 | **Pulsari** | syntikka | Pulsarisynteesi: rytmistä säveleen, potkusta bassoon, pulssimaski |
 | **Skanneri** | syntikka | Scanned synthesis: heiluva jousi-massa-ketju luetaan aaltomuodoksi (ketju näkyy) |
 | **Putki** | syntikka | Puhaltimet: huilu, ruoko (klarinetti, feedback-saksofoni) ja didgeridoo |
+| **Mannerlaatta** | syntikka | Drooni geologisella aikaskaalalla: osasävelten vuoristot nousevat ja vajoavat |
+| **Korva** | syntikka | Erotussävelet, binauraalinen huojunta ja loputon Shepard-ääni |
+| **Myrsky** | syntikka | Tuuli viheltää sävelen, sade on arpeggio, ukkonen on basso |
+| **Voimala** | syntikka | Muuntajan hurina, valokaari, releet ja Geiger soittimena |
+| **KolmeKappaletta** | syntikka | Kolme toisiaan kiertävää oskillaattoria: etäisyydet = FM (radat näkyvät) |
+| **Morse** | syntikka | Kirjoitettu teksti soi morsena nuotin korkeudella (tekstikenttä) |
 
 ## Efektien yhteinen runko (Liike, Outo)
 
@@ -89,7 +95,9 @@ silmukassa. Pitkä soitto = jääpingi ja jääkello, Toisto = goa-zapit, Vihell
 Pulsarijono (Curtis Roads): jokainen jakso alkaa pulsaretilla (formanttitaajuinen aalto ikkunan läpi), loput on
 hiljaa. Sävel-tilassa tahti = soitettu sävel, Rytmi-tilassa tahti tulee Tiheydestä tai isännän tahdista ja sävel
 formantista. **Pudotus** liu'uttaa tahtia ja formanttia nuotin alussa alas: potkurummusta bassoon. **Maski** (8 askelta)
-ja todennäköisyys pudottavat pulsseja.
+ja todennäköisyys pudottavat pulsseja. **Pultsari**-nappi tekee pulsarista pultsarin: Promillet-nupin mukaan vire
+sammaltaa ja lipsuu, pulssit hoipertelevat ja kompastuvat, välillä tulee hikka, ja tahdistettuna kuvio harhailee
+tahdista ja löytää takaisin (presetit Pultsari ja Kotimatka).
 
 ### Skanneri
 
@@ -103,6 +111,15 @@ Aaltojohdepuhaltimet. **Huilu** ja **Ruoko** soivat suljetun putken silmukalla (
 110–1760 Hz), Ylipuhallus ja modulaatiopyörä sekoittavat rekisterihanan: huilu hyppää oktaavin, ruoko duodesimin, ja
 välissä syntyy kiljuvia moniääniä (feedback-saksofoni). **Didgeridoo**: huulten surina, viritetty putki ja suun
 formantit (Vokaali, Wow).
+
+### Mannerlaatta, Korva, Myrsky, Voimala, Kolme kappaletta, Morse
+
+- **Mannerlaatta**: 40 osasävelen maisema liikkuu Aikakauden tahtiin (sekunneista minuutteihin), Eroosio kuluttaa huippuja, Maanjäristys siirtää maisemaa äkisti. Legato liukuu minuutteja. Maisema näkyy pylväinä.
+- **Korva**: Erotussävel-tilassa kaiutin soittaa vain kaksi korkeaa siniä ja melodia kuuluu niiden erotuksena (Apu lisää heikon todellisen erotussävelen). Huojunta on binauraalinen (kuulokkeet). Shepard nousee tai laskee loputtomasti ilman naksahduksia.
+- **Myrsky**: Sää ↔ Soitin -nuppi. Tuuli viheltää pidettyjä säveliä, pisarat järjestyvät arpeggioksi isännän tahtiin, uusi alin sävel laukaisee ukkosen ja bassoäänen.
+- **Voimala**: hurina ja valokaari soitetussa sävelessä (G1 ≈ 50 Hz verkko), releet tahtiin, Geiger tihenee soittaessa.
+- **Kolme kappaletta**: kolme oskillaattoria painovoimasimulaatiossa. Kaaos 0 = vakaa kahdeksikkorata, 1 = sinkoilu.
+- **Morse**: tekstikenttä (myös Ä, Ö, Å), nopeus wpm:nä tai tahdista. Jokainen kosketin lähettää viestin omalla sävelellään.
 
 ## Rakentaminen
 
