@@ -70,10 +70,10 @@ inline SynthDef kuplaDef()
     using PV = std::vector<std::pair<std::string, float>>;
     d.presets = {
         { "Pulputtava goa-basso", PV { { "mode", 0 }, { "sync", 3 }, { "chirp", 0.8f }, { "cycles", 3 }, { "shape", 0.5f }, { "body", 0.35f },
-                                        { "bodyw", 1 }, { "cut", 900 }, { "res", 0.45f }, { "fenv", 0.5f }, { "drive", 0.4f }, { "oct", -1 },
+                                        { "bodyw", 1 }, { "cut", 900 }, { "res", 0.45f }, { "fenv", 0.5f }, { "drive", 0.4f }, { "oct", 0 },
                                         { "rel", 0.08f }, { "mono", 1 }, { "glide", 0.03f } } },
         { "Bloop-basso", PV { { "mode", 0 }, { "sync", 5 }, { "chirp", 1.6f }, { "cycles", 2 }, { "shape", 0.3f }, { "body", 0.1f },
-                               { "cut", 1400 }, { "res", 0.3f }, { "oct", -1 }, { "mono", 1 } } },
+                               { "cut", 1400 }, { "res", 0.3f }, { "oct", 0 }, { "mono", 1 } } },
         { "Vesipisarat", PV { { "mode", 2 }, { "chirp", 1.2f }, { "cycles", 12 }, { "click", 0.35f }, { "body", 0 }, { "cut", 12000 },
                                { "res", 0.0f }, { "oct", 2 }, { "sus", 0 }, { "dec", 1.5f }, { "rel", 1.2f }, { "vol", -4 } } },
         { "Kiehuva kattila", PV { { "mode", 1 }, { "rate", 35 }, { "jitter", 0.9f }, { "spread", 10 }, { "chirp", 0.9f }, { "cycles", 5 },

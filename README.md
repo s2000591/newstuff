@@ -9,6 +9,11 @@ ei vielä ole tagia, mainin build tekee julkaisun (zip, jossa kaikki `.vst3`-kan
 | **Liike** | efekti | Modulaatio ja dynamiikka: flanger, trancegate, pumppu, kompressori, transientti, kaaosmodulaattori |
 | **Outo** | efekti | Oudot: Pakkaus, Hajoava silmukka, Elämä, Varjo, Kuiskaaja, Modeemi, Kiertorata, Binauraali, Pakkovire, Spektrimorph, Muotoilija, Lo-fi-suodin, Logiikka |
 | **Kupla** | syntikka | Fysikaalinen kuplamalli: pulputtava goa-basso, vesipisarat, kiehuva kattila |
+| **Usva** | syntikka | Atmosfäärisen black metalin tremolokitaraseinä koskettimilta |
+| **Jaa** (Jää) | syntikka | Dispersiivinen jääpingi, laser-piu ja goa-zapit samasta mallista |
+| **Pulsari** | syntikka | Pulsarisynteesi: rytmistä säveleen, potkusta bassoon, pulssimaski |
+| **Skanneri** | syntikka | Scanned synthesis: heiluva jousi-massa-ketju luetaan aaltomuodoksi (ketju näkyy) |
+| **Putki** | syntikka | Puhaltimet: huilu, ruoko (klarinetti, feedback-saksofoni) ja didgeridoo |
 
 ## Efektien yhteinen runko (Liike, Outo)
 
@@ -64,6 +69,40 @@ malli). **Sävel**-tilassa kuplat soivat soitetussa sävelessä ja tahdistuvat t
 **Luonnollinen**-tilassa koot arvotaan (kiehuva kattila), **Pisara**-tilassa nuotti on yksi pisara. Runko soi kuplien
 alla, ja perässä on resonoiva alipäästö ja särö. Presetit: Pulputtava goa-basso, Bloop-basso, Vesipisarat, Kiehuva
 kattila, Akvaario, Kuplaplingit, Suokaasu, Chip-kuplat.
+
+### Usva
+
+Jokainen kosketin on tuplattu kitarakieli (vasen ja oikea otto eri vireessä ja ajoituksessa), valinnaisesti kvintti ja
+oktaavi. Kieliä näpätään tremolona (Hz tai isännän tahti), plektra vaimentaa kieltä ja raapaisee. Perässä HM-2-henkinen
+särö, vahvistimen basso/keski/diskantti ja kaappi, etäinen kylmä FDN-halli ja **Kellari**: 0 = siisti tuotanto,
+1 = kellarinauhoitus (kaista kapenee, kohina, huojunta, puristus, kapea stereo). Presetit: Kylmä seinä, Kellarin demo,
+Usva järvellä, Talvimetsä, Puhdas tremolo, Hiillos, Vaimennettu ryske, Synkka tahti 1/32.
+
+### Jää
+
+Jäässä korkeat taajuudet kulkevat nopeammin, joten napsahdus saapuu laskevana vihellyksenä (sama ilmiö kuin laser-zap).
+Heräte (napsahdus tai rätisevä halkeama) kulkee venytettyjen allpassien ketjun läpi ja soi säveleen viritetyssä
+silmukassa. Pitkä soitto = jääpingi ja jääkello, Toisto = goa-zapit, Vihellys 100 % = laser-piu. Suunta voi olla myös nouseva.
+
+### Pulsari
+
+Pulsarijono (Curtis Roads): jokainen jakso alkaa pulsaretilla (formanttitaajuinen aalto ikkunan läpi), loput on
+hiljaa. Sävel-tilassa tahti = soitettu sävel, Rytmi-tilassa tahti tulee Tiheydestä tai isännän tahdista ja sävel
+formantista. **Pudotus** liu'uttaa tahtia ja formanttia nuotin alussa alas: potkurummusta bassoon. **Maski** (8 askelta)
+ja todennäköisyys pudottavat pulsseja.
+
+### Skanneri
+
+Scanned synthesis: 64 massan jousiketju heiluu omaa hidasta tahtiaan ja lukupää kiertää sitä soitetun sävelen
+tahdissa. Nuotti tönäisee ketjua (vasara, sini, kohina, näppäys tai kaksi vasaraa), Tönäisy ja modulaatiopyörä
+tönäisevät kesken nuotin. Polku valitsee lukujärjestyksen. Ketjun muoto näkyy käyttöliittymässä.
+
+### Putki
+
+Aaltojohdepuhaltimet. **Huilu** ja **Ruoko** soivat suljetun putken silmukalla (vire mitattu ±4 senttiä
+110–1760 Hz), Ylipuhallus ja modulaatiopyörä sekoittavat rekisterihanan: huilu hyppää oktaavin, ruoko duodesimin, ja
+välissä syntyy kiljuvia moniääniä (feedback-saksofoni). **Didgeridoo**: huulten surina, viritetty putki ja suun
+formantit (Vokaali, Wow).
 
 ## Rakentaminen
 
