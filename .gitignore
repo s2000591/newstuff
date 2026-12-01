@@ -1,0 +1,4 @@
+build*/
+*.wav
+*.png
+!docs/*.png
