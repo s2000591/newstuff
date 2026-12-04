@@ -124,7 +124,7 @@ formantit (Vokaali, Wow).
 - **Korva**: Erotussävel-tilassa kaiutin soittaa vain kaksi korkeaa siniä ja melodia kuuluu niiden erotuksena (Apu lisää heikon todellisen erotussävelen). Huojunta on binauraalinen (kuulokkeet). Shepard nousee tai laskee loputtomasti ilman naksahduksia.
 - **Myrsky**: Sää ↔ Soitin -nuppi. Tuuli viheltää pidettyjä säveliä, pisarat järjestyvät arpeggioksi isännän tahtiin, uusi alin sävel laukaisee ukkosen ja bassoäänen.
 - **Voimala**: hurina ja valokaari soitetussa sävelessä (G1 ≈ 50 Hz verkko), releet tahtiin, Geiger tihenee soittaessa.
-- **Kolme kappaletta**: kolme oskillaattoria painovoimasimulaatiossa. Kaaos 0 = vakaa kahdeksikkorata, 1 = sinkoilu.
+- **Kolme kappaletta**: kolme oskillaattoria painovoimasimulaatiossa. Kaaos 0 = vakaa kahdeksikkorata, 1 = sinkoilu. FM pysyy sävynä koko alueellaan (v0.3.1: aiemmin ristikkäinen takaisinkytkentä hajosi kohinaksi jo FM 0,5:n yläpuolella); kohinaksi hajoaminen tulee nyt Kaaoksesta (yli noin 0,8 ja iso FM).
 - **Morse**: tekstikenttä (myös Ä, Ö, Å), nopeus wpm:nä tai tahdista. Jokainen kosketin lähettää viestin omalla sävelellään.
 
 ### Sauna, Lumi, Ruoste, Sanelukone, Puhuja, Numeroasema

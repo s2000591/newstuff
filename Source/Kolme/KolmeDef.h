@@ -38,7 +38,7 @@ inline SynthDef kolmeDef()
         { "Kappaleet", {
             pf ("r2", "Suhde 2", 0.25f, 8, 1.5f, "x", "Toisen kappaleen taajuussuhde", 1.5f),
             pf ("r3", "Suhde 3", 0.25f, 8, 2.0f, "x", "Kolmannen kappaleen taajuussuhde", 2.0f),
-            pf ("fm", "FM", 0, 2, 0.5f, "", "Kappaleiden välinen modulaatio (lähellä voimakkaampi)"),
+            pf ("fm", "FM", 0, 2, 0.5f, "", "Kappaleiden välinen modulaatio (lähellä voimakkaampi). Pysyy sävynä; Kaaos lisää ristikkäistä takaisinkytkentää, joka hajottaa sointia"),
             pf ("bright", "Kirkkaus", 0, 1, 0.3f, "%", "Kunkin kappaleen oma takaisinkytkentä"),
             pi ("oct", "Oktaavi", -3, 3, 0, "Oktaavisiirto"),
         } },
