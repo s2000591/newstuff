@@ -44,7 +44,7 @@ endfunction()
 # synth_plugin(<nimi> <koodi> <hakemisto>): syntikkarunko, ääni hakemistosta Source/<hakemisto>
 function(synth_plugin NAME CODE DIR)
     juce_add_plugin(${NAME}
-        COMPANY_NAME "s2000591"
+        COMPANY_NAME "Attic Workshop"
         PRODUCT_NAME "${NAME}"
         IS_SYNTH TRUE
         NEEDS_MIDI_INPUT TRUE
