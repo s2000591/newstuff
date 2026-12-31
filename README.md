@@ -8,7 +8,7 @@ ei vielä ole tagia, mainin build tekee julkaisun (zip, jossa kaikki `.vst3`-kan
 
 Tänne lisätään vain soittimia. Erilliset efektit, niiden testit ja editorit kuuluvat [Effectsiin](https://github.com/s2000591/effects).
 Syntikan sisäisiä efektejä varten on [kirjaston](https://github.com/s2000591/kirjasto) Efektiketju. Sanelukoneen audiotulo on osa soitinta.
-Aiemmat Liike (Lii1) ja Outo (Out1) löytyvät Effectsin yhteensopivuuskäännöksestä. Säilytä vanhat VST3:t, jos projektisi käyttävät niitä.
+Kokoelman efektit ja niiden [käyttöohjeet](https://github.com/s2000591/effects/blob/main/docs/Efektijako.md) löytyvät effects-reposta.
 
 Uusi soitin lisätään Synths.cmakeen ja Source/Synths.h:n testiluetteloon.
 Paketointi käyttää CMake-ajon instruments.txt-listaa. Parametrit ja ulkoasu ovat Source/Synth-kansiossa.
