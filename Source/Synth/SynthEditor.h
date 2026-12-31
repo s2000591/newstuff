@@ -1,7 +1,7 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "SynthProcessor.h"
-#include "../Fx/FxEditor.h"
+#include "SynthLook.h"
 
 namespace synp
 {
@@ -34,7 +34,7 @@ private:
     void stepPreset (int dir);
 
     SynthProcessor& proc;
-    fxp::FxLook look;
+    SynthLook look;
     juce::Label title, desc;
     juce::TextEditor textBox;
     juce::Label textLabel;

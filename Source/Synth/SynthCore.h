@@ -6,13 +6,10 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "../Fx/AlgoCore.h"
+#include "Parameters.h"
 
 namespace synp
 {
-using fxp::PSpec; using fxp::PType; using fxp::PStyle;
-using fxp::pf; using fxp::pi; using fxp::pc; using fxp::pt; using fxp::pa; using fxp::styled;
-
 struct Section { std::string name; std::vector<PSpec> params; };
 struct Preset { std::string name; std::vector<std::pair<std::string, float>> v; std::string text; };
 

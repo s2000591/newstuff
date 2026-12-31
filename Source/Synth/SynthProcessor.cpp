@@ -1,7 +1,7 @@
 #include "SynthProcessor.h"
 #include "SynthEditor.h"
 
-#include "../Fx/FxProcessor.h" // fxp::formatValue
+#include "SynthLook.h" // formatValue
 
 namespace synp
 {
@@ -23,7 +23,7 @@ AudioProcessorValueTreeState::ParameterLayout SynthProcessor::makeLayout (const 
                     if (p.centre > p.min && p.centre < p.max) r.setSkewForCentre (p.centre);
                     const PSpec copy = p;
                     L.add (std::make_unique<AudioParameterFloat> (ParameterID { id, 1 }, nm, r, p.def,
-                        AudioParameterFloatAttributes().withStringFromValueFunction ([copy] (float v, int) { return fxp::formatValue (copy, v); })));
+                        AudioParameterFloatAttributes().withStringFromValueFunction ([copy] (float v, int) { return formatValue (copy, v); })));
                     break;
                 }
                 case PType::Int:
